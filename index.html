@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F1115" />
+
+  <!-- Vista previa al compartir en WhatsApp / Telegram -->
+  <title>Duelo Espartano · TrainHard</title>
+  <meta property="og:title" content="⚔️ Te lanzaron un Duelo Espartano en TrainHard" />
+  <meta property="og:description" content="Mira la marca a vencer, acepta el reto y demuestra tu nivel en Casa, Barras o Gym." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #0F1115;
+      --card: #181B22;
+      --card-inner: #12151B;
+      --border: #262B36;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --crimson: #DC2626;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --iron: #64748B;
+      --bronze: #CD7F32;
+      --steel: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 55%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Encabezado de marca */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .logo-svg {
+      width: 76px;
+      height: 76px;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: var(--amber);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tarjeta principal con corte RPG superior */
+    .duel-card {
+      background-color: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 2px solid var(--amber);
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .camera-pill {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .challenger-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .challenger-rank {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .exercise-item {
+      background-color: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ex-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ex-rule {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ex-target {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .rules-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 3px solid var(--amber);
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    /* Botones de acción */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: var(--amber);
+      color: #0F1115;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .helper-foot {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Emblema minimalista 2D Espartano + Pesas (0 imágenes externas) -->
+    <header class="brand-header">
+      <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TrainHard Logo">
+        <!-- Barra y discos laterales izquierdos -->
+        <rect x="8" y="57" width="24" height="6" rx="2" fill="#F8FAFC"/>
+        <rect x="13" y="45" width="5" height="30" rx="2.5" fill="#F59E0B"/>
+        <rect x="20" y="38" width="7" height="44" rx="3" fill="#F8FAFC"/>
+        <!-- Barra y discos laterales derechos -->
+        <rect x="88" y="57" width="24" height="6" rx="2" fill="#F8FAFC"/>
+        <rect x="102" y="45" width="5" height="30" rx="2.5" fill="#F59E0B"/>
+        <rect x="93" y="38" width="7" height="44" rx="3" fill="#F8FAFC"/>
+        <!-- Cresta espartana ámbar -->
+        <path d="M53 15L60 12L67 15L64 30H56L53 15Z" fill="#F59E0B"/>
+        <!-- Yelmo espartano geométrico -->
+        <path d="M36 50C36 37 46 31 60 31C74 31 84 37 84 50V76L69 98L65 70L76 63V54L60 60L44 54V63L55 70L51 98L36 76V50Z" fill="#F8FAFC"/>
+        <!-- Líneas internas ámbar -->
+        <path d="M42 52L60 58L78 52" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-title">TRAINHARD</div>
+      <div class="brand-sub">CASA · BARRAS · GYM</div>
+    </header>
+
+    <section class="duel-card">
+      <div class="badge-row">
+        <span id="modePill" class="mode-pill">⚔️ Duelo Espartano</span>
+        <span id="cameraPill" class="camera-pill">📷 Verificado con Cámara IA</span>
+      </div>
+
+      <h1 id="challengerTitle" class="challenger-title">Tienes un reto pendiente</h1>
+      <div id="challengerRank" class="challenger-rank">Arena Espartana · Serie única al máximo</div>
+
+      <div id="listHeader" class="section-label">Marca a superar</div>
+      <div id="exerciseList" class="exercise-list"></div>
+
+      <p id="rulesNote" class="rules-note">
+        Regla: 1 serie continua por ejercicio sin soltar la postura. Si aún no tienes la app, instálala abajo y el reto se cargará automáticamente al abrirla.
+      </p>
+
+      <a id="btnOpenApp" href="#" class="btn-primary">⚔️ ACEPTAR DUELO EN LA APP</a>
+      <a id="btnPlayStore" href="#" class="btn-secondary">Descargar TrainHard en Google Play</a>
+    </section>
+
+    <p class="helper-foot">
+      100% gratis y sin crear cuenta · Choppx Labs
+    </p>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURA AQUÍ EL APPLICATION ID EXACTO DE TU APP EN GOOGLE PLAY
+    // =========================================================================
+    const APP_PACKAGE = "com.trainhard.app"; // <-- Cámbialo si tu package en build.gradle.kts es distinto
+
+    // Catálogo compacto de códigos para que el link y el Install Referrer sean ultracortos
+    const EXERCISE_CATALOG = {
+      pu:  { name: "Flexiones estrictas", unit: "reps" },
+      pd:  { name: "Flexiones diamante", unit: "reps" },
+      pk:  { name: "Flexiones en V (Hombros)", unit: "reps" },
+      dip: { name: "Fondos de tríceps", unit: "reps" },
+      sq:  { name: "Sentadillas profundas", unit: "reps" },
+      lu:  { name: "Zancadas / Desplantes", unit: "reps" },
+      ws:  { name: "Sentadilla isométrica", unit: "seg" },
+      pl:  { name: "Plancha abdominal", unit: "seg" },
+      cr:  { name: "Abdominales / Crunch", unit: "reps" },
+      leg: { name: "Elevación de piernas", unit: "reps" },
+      bp:  { name: "Burpees", unit: "reps" },
+      ch:  { name: "Dominadas supinas", unit: "reps" },
+      pr:  { name: "Dominadas pronas", unit: "reps" },
+      ih:  { name: "Isométrico en barra", unit: "seg" }
+    };
+
+    const RANK_NAMES = {
+      1: "Recluta · Liga Hierro",
+      2: "Constante · Liga Hierro",
+      3: "Atleta · Liga Bronce",
+      4: "Forjador · Liga Bronce",
+      5: "Guerrero · Liga Acero",
+      6: "Espartano · Liga Acero",
+      7: "Centurión · Liga Oro Ámbar",
+      8: "Titán · Liga Oro Ámbar",
+      9: "Campeón · Obsidiana Élite",
+      10: "Leyenda · Obsidiana Élite"
+    };
+
+    function decodeBase64Url(str) {
+      try {
+        const base64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64 + "===".slice((base64.length + 3) % 4);
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        return new TextDecoder("utf-8").decode(bytes);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function sanitizeText(str, maxLen) {
+      return String(str || "").replace(/[<>]/g, "").trim().slice(0, maxLen);
+    }
+
+    (function initDuelBridge() {
+      const params = new URLSearchParams(window.location.search);
+      const rawD = (params.get("d") || "").trim();
+
+      // Referrer oficial para que Google Play entregue el duelo al primer arranque tras instalar
+      const referrerPayload = rawD ? ("duel_" + rawD) : "duel_direct";
+      const playStoreUrl = "https://play.google.com/store/apps/details?id=" +
+        encodeURIComponent(APP_PACKAGE) +
+        "&referrer=" + encodeURIComponent(referrerPayload);
+
+      // Intent directo de Android: abre TrainHard si ya está instalada; si no, salta a Google Play con el referrer intacto
+      const customPath = rawD ? ("duel?d=" + encodeURIComponent(rawD)) : "duel";
+      const androidIntentUrl = "intent://" + customPath +
+        "#Intent;scheme=trainhard;package=" + APP_PACKAGE +
+        ";S.browser_fallback_url=" + encodeURIComponent(playStoreUrl) + ";end";
+
+      const btnOpenApp = document.getElementById("btnOpenApp");
+      const btnPlayStore = document.getElementById("btnPlayStore");
+      const isAndroid = /Android/i.test(navigator.userAgent);
+
+      btnOpenApp.href = isAndroid ? androidIntentUrl : playStoreUrl;
+      btnPlayStore.href = playStoreUrl;
+
+      const listEl = document.getElementById("exerciseList");
+
+      // Formato compacto esperado en Base64URL:
+      // Reto:      1|c|duelId|Apodo|Nivel|CamaraIA|pu:45,sq:60
+      // Respuesta: 1|r|duelId|ApodoRival|NivelRival|CamaraIA|pu:48,sq:62|firma
+      const decoded = rawD ? decodeBase64Url(rawD) : null;
+      const parts = decoded ? decoded.split("|") : [];
+
+      if (parts.length >= 7 && parts[0] === "1") {
+        const type = parts[1]; // 'c' = reto, 'r' = resultado devuelto
+        const nick = sanitizeText(parts[3], 24) || "Atleta";
+        const level = parseInt(parts[4], 10) || 1;
+        const aiVerified = parts[5] === "1";
+        const rawExercises = parts[6].split(",");
+
+        if (aiVerified) {
+          document.getElementById("cameraPill").style.display = "inline-flex";
+        }
+
+        const rankLabel = RANK_NAMES[level] || ("Nv. " + level);
+        document.getElementById("challengerRank").textContent = "Nv. " + level + " · " + rankLabel;
+
+        if (type === "r") {
+          document.getElementById("modePill").textContent = "🏆 Resultado de Duelo";
+          document.getElementById("challengerTitle").textContent = nick + " completó tu Duelo";
+          document.getElementById("listHeader").textContent = "Marca registrada por " + nick;
+          document.getElementById("rulesNote").textContent =
+            "Toca el botón inferior para abrir TrainHard, validar el desenlace del duelo y actualizar tu contador oficial de Victorias.";
+          btnOpenApp.textContent = "🏆 VER RESULTADO EN TRAINHARD";
+        } else {
+          document.getElementById("challengerTitle").textContent = nick + " te lanzó un Duelo";
+          document.getElementById("listHeader").textContent = "Marca a vencer";
+        }
+
+        rawExercises.slice(0, 4).forEach(item => {
+          const [rawCode, rawVal] = item.split(":");
+          if (!rawCode || !rawVal) return;
+
+          const code = sanitizeText(rawCode, 24);
+          const catalogEntry = EXERCISE_CATALOG[code.toLowerCase()];
+          const exName = catalogEntry ? catalogEntry.name : code.replace(/_/g, " ");
+          const exUnit = catalogEntry ? catalogEntry.unit : "reps";
+          const cleanVal = sanitizeText(rawVal, 12);
+
+          const row = document.createElement("div");
+          row.className = "exercise-item";
+
+          const left = document.createElement("div");
+          const titleDiv = document.createElement("div");
+          titleDiv.className = "ex-name";
+          titleDiv.textContent = exName;
+
+          const subDiv = document.createElement("div");
+          subDiv.className = "ex-rule";
+          subDiv.textContent = type === "r" ? "Resultado registrado" : "1 serie al fallo técnico";
+
+          left.appendChild(titleDiv);
+          left.appendChild(subDiv);
+
+          const right = document.createElement("div");
+          right.className = "ex-target";
+          right.textContent = cleanVal + " " + exUnit;
+
+          row.appendChild(left);
+          row.appendChild(right);
+          listEl.appendChild(row);
+        });
+      } else {
+        // Estado limpio si alguien entra a la URL sin código de duelo
+        const fallbackRow = document.createElement("div");
+        fallbackRow.className = "exercise-item";
+        fallbackRow.innerHTML =
+          '<div><div class="ex-name">Arena Espartana</div><div class="ex-rule">Reta a tus amigos por WhatsApp</div></div>' +
+          '<div class="ex-target">1v1</div>';
+        listEl.appendChild(fallbackRow);
+      }
+    })();
+  </script>
+</body>
+</html>
